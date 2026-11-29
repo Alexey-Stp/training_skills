@@ -33,6 +33,8 @@ Each command prints JSON. A question with no command is answered from intervals.
 | Week summary | `python tools/week.py --monday <date> --json` |
 | Load state | `python tools/load.py --json` |
 | Device detail for one activity (optional) | `python tools/device.py --id <activity id> --json` |
+| Device week (optional) | `python tools/device.py --week <Monday> --json` |
+| Device profile (optional) | `python tools/device.py --profile --date <date> --json` |
 | Best efforts in a date range (optional) | `python tools/efforts.py --sport <sport> --from <date> --to <date> --json` |
 | Food intake for a date (optional) | `python tools/food.py --date <date> --json` |
 | Name an activity (optional) | `python tools/name.py --id <activity id> --json` |

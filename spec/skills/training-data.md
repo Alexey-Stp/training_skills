@@ -41,6 +41,8 @@ From [training data contract][t21]. Answers are JSON with fixed field names; the
 | Week summary | hours and load per sport, easy/hard share, monotony |
 | Load state | fitness, fatigue, form, ramp |
 | Device detail for one activity (optional) | the watch's own estimates: training effect and label, Body Battery, performance condition, stamina, sweat loss, running form by thirds, swim efficiency |
+| Device week (optional) | the week's sessions by the watch's label, its load per sport, the HRV band days, sleep, the VO2 max trend |
+| Device profile (optional) | for planning: volumes over 4, 12 and 52 weeks, longest sessions, the watch's heart-rate zones, VO2 max, best efforts, 12-week intensity, recovery by weekday |
 | Name an activity (optional) | renames the activity in the activity source |
 
 Any scheduled sync is a head start, not a dependency.
