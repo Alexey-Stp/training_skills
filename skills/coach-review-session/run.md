@@ -30,7 +30,7 @@ A change in form becomes a trend only once it holds across three matched runs.
 
 ## The form line in Notes
 
-A steady run (easy, long or steady) with `dynamics` always gets one Notes line on form: item 3 of the device lines in `coach-review-session`, and the "Running form" part of the coach's note. Any other run gets one only when item 1, 2 or 3 below applies. It opens with what happened, in words, then gives the figures, each with what it means.
+A steady run is one planned as easy, long or steady: continuous, at one effort, not intervals, a tempo or a progression. A steady run with `dynamics` always gets one Notes line on form: item 3 of the device lines in `coach-review-session`, and the "Running form" part of the coach's note. Any other run gets one only when item 1, 2 or 3 below applies. It opens with what happened, in words, then gives the figures, each with what it means.
 
 **Late fade** in a run of an hour or more is either of these:
 - (a) `matched`, with contact time up 5% or more;
@@ -47,7 +47,10 @@ Take the first of these four that applies:
 3. **Heart-rate drift with form.** For a steady run of any length whose analysis gives drift of 5% or more and whose thirds are `matched`:
    - With contact time up 5% or more, or the step 3% or more shorter with cadence within 2 steps a minute, the drift points to the legs' durability.
    - Otherwise it points to heat, fluids or aerobic fitness.
-4. **Form held.** For a steady run where none of the above applies: say the form held, then give cadence, contact time and step from the first third to the last, each with what it means. Where the thirds are not `matched`, give each one's grade-adjusted pace too, since every figure moves with pace.
+4. **Form through the run.** For a steady run where none of the above applies: cadence, contact time and step from the first third to the last, each with what it means.
+   - Thirds `matched` and every change within noise: the form held.
+   - Thirds not `matched`: give each one's grade-adjusted pace too, since every figure moves with pace. Where the last third was as quick or quicker and contact time did not rise beyond noise, there is no sign of tiring; otherwise say what moved, with no verdict.
+   - A change beyond noise that item 1 does not cover (a run under an hour, say): name what moved and by how much, with no verdict.
 
 A third with a `pause_s` of a minute or more says so where its pace is used.
 
@@ -61,7 +64,7 @@ A third with a `pause_s` of a minute or more says so where its pace is used.
 
 For a run, the comparison with the last session of the same kind (the Notes row and "Against last time" in `coach-review-session`) adds form. It is not one of the device lines.
 
-**Which stretches to compare.** Use the most recent earlier run of the same kind within eight weeks, and take its device detail. Compare the middle thirds, which sit after the warm-up and before the finish; if they differ by more than 10 s/km in pace or grade-adjusted pace, the first thirds, then the last thirds. Give heart rate beside the form: the same form for less heart rate points to fitness or freshness, not form. With no matched pair, say in a clause that the two runs went at different paces, so their form is not compared, and compare pace and heart rate alone. A run without `dynamics` (under 25 minutes) compares its `run` averages instead, when the two runs' average paces are within 10 s/km.
+**Which stretches to compare.** Use the most recent earlier run of the same kind within eight weeks, and take its device detail. Compare the middle thirds, which sit after the warm-up and before the finish; if they differ by more than 10 s/km in pace or grade-adjusted pace, the first thirds, then the last thirds. Give heart rate beside the form: the same form for less heart rate points to fitness or freshness, not form. With no matched pair, say in a clause that the two runs went at different paces, so their form is not compared, and compare pace and heart rate alone. A run without `dynamics` (under 25 minutes, or without cadence and contact data) compares its `run` averages instead, when the two runs' average paces are within 10 s/km on similar routes.
 
 **Open with what it means.** Each word maps to a figure beyond the noise limits:
 - **Quicker:** cadence up.
