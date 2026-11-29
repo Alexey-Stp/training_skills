@@ -44,7 +44,9 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 |---|---|---|---|
 | duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes per length, stroke rate and SWOLF, and any equipment (paddles, pull buoy, fins) |
 
-**Stops.** A run's pace is moving pace: `splits_km` and a run's `intervals` leave stops out of each km's or lap's pace and give them as `stopped_s`. A km or lap with `stopped_s` of 30 or more had a stop. Name the stop where its pace matters, and never read it as a slow km or an uneven rhythm. The time between two sessions comes from the first one's `elapsed_s`, never from `duration_s`, which is moving time.
+**Stops.** A run's pace is moving pace: `splits_km` and a run's `intervals` leave stops out and give them as `stopped_s`. When a km or lap with `stopped_s` of 30 or more is shown in Splits or used in a finding, give the stop beside its pace (5:12/km, 45 s stopped). A stop never makes a km slow or the rhythm uneven.
+
+**Gaps.** The gap between two sessions of any sport is the second's `start` minus the end of the first, which is its `start` plus `elapsed_s`. Without `elapsed_s`, use `duration_s` and call the gap approximate.
 
 ## Device detail
 
