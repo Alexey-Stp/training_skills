@@ -1,6 +1,6 @@
 ---
 name: coach-data
-description: Use at the start of any coach skill, read in parallel with that skill, the data index and `coach-rules`, and whenever training figures are needed (readiness, activities, activity analysis, week summary, load state). Finds the athlete's data folder and answers from the analysis layer or intervals.icu.
+description: Use at the start of any coach skill, read in parallel with that skill, the data index and `coach-rules`, and whenever training figures are needed (readiness, activities, activity analysis, device detail, week summary, load state). Finds the athlete's data folder and answers from the analysis layer or intervals.icu.
 user-invocable: false
 ---
 
@@ -31,7 +31,7 @@ Each round of tool calls sends the whole conversation to the model again, so a c
 
    Plan files are read beside the refresh, since the refresh changes none of them.
 
-A third round only for what needs an answer from the second: an activity's analysis, which needs its id, with every analysis the skill needs in one call; a file whose name another file gives; what the skill's steps read only in a case the second round settles; and a write the skill makes before its other steps, such as a score the athlete gave, once its file has been read. A file already read for this request is not read again. A plan file read for an earlier request is read again, since a scheduled job may have changed it; a skill and the data index are not. `coach-setup` writes the data index and loads as its own steps say.
+A third round only for what needs an answer from the second: an activity's analysis and device detail, which need its id, with every one the skill needs in one call; a file whose name another file gives; what the skill's steps read only in a case the second round settles; and a write the skill makes before its other steps, such as a score the athlete gave, once its file has been read. A file already read for this request is not read again. A plan file read for an earlier request is read again, since a scheduled job may have changed it; a skill and the data index are not. `coach-setup` writes the data index and loads as its own steps say.
 
 Done when every figure and file the calling skill's steps use is in hand, each round was sent in parallel, and the refresh ran before the first question.
 
@@ -47,11 +47,14 @@ Each command prints one JSON object. A value that is not known is `null`, never 
 | Analysis of one activity | activity id | `{id, sport, duration_s, distance_m, load, hr_avg, hr_max, cadence_avg, climb_m, power_avg_w, power_norm_w, intervals: [{label, duration_s, distance_m, pace_s_per_km, pace_s_per_100m, power_w, hr_avg, hr_max, cadence}], splits_km: [{km, pace_s_per_km, hr_avg, hr_max, cadence}], drift_pct, time_in_zones_s[], hr_time_in_zones_s[], time_in_target_s, stub}` |
 | Week summary | Monday's date | `{monday, sports: {<sport>: {sessions, hours, load, distance_km}}, total: {hours, load}, easy_sessions, hard_sessions, monotony}` |
 | Load state | date (optional; today when left out) | `{date, fitness, fatigue, form, ramp}` |
+| Device detail for one activity (optional) | activity id | `{id, garmin_id, matched_by, sport, indoor, training_effect: {aerobic, anaerobic, label, label_class, trusted}, device_load, body_battery: {start, change}, performance_condition: {first, first_at_min, min_first_half, last, min}, stamina: {start, end, min}, sweat_ml, dynamics: {middle_third: {pace_s_per_km, cadence, gct_ms}, last_third: {pace_s_per_km, cadence, gct_ms}, gct_change_ms, cadence_change_spm}, swim: {swolf, strokes_per_length, fastest_100_s, fastest_400_s}}`: the recording device's own estimates for the activity |
 | Best efforts in a date range (optional) | sport, from, to | `{efforts: [{activity_id, date, distance_m, time_s}]}`: the fastest time for each standard distance |
 | Food intake for a date (optional) | date | `{date, kcal, carbs_g, protein_g, fat_g, items}` |
 | Name an activity (optional) | activity id | `{id, name}`; renames the activity in intervals.icu |
 
 `device_readiness` is optional and often `null`. `time_in_zones_s` is in the sport's own zones (power for a ride with power, pace for a run or a swim, heart rate otherwise) and `hr_time_in_zones_s` in heart-rate zones; when a command gives neither, read the activity's zone times from intervals.icu. `work_kj` is the work a power meter measured and `device_kcal` the recording device's own energy figure; when a command gives neither, read them from the activity in intervals.icu. There is no command for weight: work it out from the wellness records in intervals.icu, as the athlete profile says. `hrv_7d` is the average of the last seven nights; when a command does not give it, work it out from the wellness records in intervals.icu. A scheduled sync on the athlete's machine is a head start; still refresh.
+
+Device detail is what the watch itself estimated, matched to the activity by its device id or its start time; `garmin_id` is `null` when nothing matched, and then every block is `null`. `label_class` is `easy` for the Recovery and Aerobic base labels and `tempo_plus` for Tempo and above. `trusted` is `false` for a swim, where the training effect rests on wrist heart rate in water. `device_load` is on the device's own scale: it is never the load, and never added to it. A block the device does not record is `null`: an indoor ride recorded by an app has no stamina, performance condition or Body Battery. `indoor` is true for a trainer, virtual or pool session. `dynamics` is given for a run of an hour or more with ground-contact data, `swim` for a swim. An error that starts `GARMIN_KEY_PROBLEM` means the device key needs renewing: the calling skill says so in the one line it allows for it and goes on without device detail. Any other device-detail error: go on without it. Step 4 does not apply, since the other figures are not basic.
 
 ## Keys
 

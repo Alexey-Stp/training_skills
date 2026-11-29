@@ -40,6 +40,7 @@ From [training data contract][t21]. Answers are JSON with fixed field names; the
 | Analysis of one activity | reps or intervals with pace, power and heart rate; drift; time in zones |
 | Week summary | hours and load per sport, easy/hard share, monotony |
 | Load state | fitness, fatigue, form, ramp |
+| Device detail for one activity (optional) | the watch's own estimates: training effect and label, Body Battery, performance condition, stamina, sweat loss, running form by thirds, swim efficiency |
 | Name an activity (optional) | renames the activity in the activity source |
 
 Any scheduled sync is a head start, not a dependency.
