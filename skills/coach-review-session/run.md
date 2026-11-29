@@ -14,7 +14,7 @@ Ground contact rising at the same pace is the best-supported sign of fatigue. Bo
 Every figure moves with pace and ground. Form is therefore compared only between stretches run at matched pace on similar ground:
 
 - **Within a run:** `first_vs_last.matched`.
-- **Across runs:** the same third of each run, within 10 s/km in both pace and grade-adjusted pace.
+- **Across runs:** the same third of each run, within 10 s/km in pace and, where both runs have it, in grade-adjusted pace.
 
 **Noise.** Between two stretches, these are measurement noise, and are called "the same":
 - cadence within 4 steps a minute;
@@ -34,19 +34,19 @@ At most one Notes line comes from form: item 3 of the device lines in `coach-rev
 
 **Late fade** in a run of an hour or more is either of these:
 - (a) `matched`, with contact time up 5% or more;
-- (b) the last third 3% or more slower on similar ground, with cadence within 2 steps a minute and the step 3% or more shorter. Similar ground means `speed_change_pct` and `gap_speed_change_pct` are within 2 points of each other.
+- (b) the last third 3% or more slower on similar ground, with cadence within 2 steps a minute and the step 3% or more shorter. Similar ground means `speed_change_pct` and `gap_speed_change_pct` are within 2 points of each other; without grade-adjusted speed, the ground is taken as similar.
 
 Take the first of these three that applies:
 
 1. **Form faded late.** A late fade, said as a durability sign for the long-run build, not as an injury warning:
    - (a): contact time rose at the same pace;
    - (b): the step shortened as the legs tired.
-2. **Where a speed-up came from.** For a planned easy or steady run, not one planned as a progression, where `speed_change_pct` and `gap_speed_change_pct` are both 3 or more. Name the part that rose more in percent, step or cadence.
+2. **Where a speed-up came from.** For a planned easy or steady run, not one planned as a progression, where `speed_change_pct` is 3 or more, and so is `gap_speed_change_pct` where the device gives it. Name the part that rose more in percent, step or cadence.
    - A longer step is the usual way an easy run turns steady. The cue is to shorten the step and keep the rhythm.
    - Leave this out when `step_change_pct` plus `cadence_change_pct` falls more than 2 points short of `speed_change_pct`: the figures don't add up, so something else, such as a pause, moved the pace.
-3. **Heart-rate drift with form.** For a steady run whose analysis gives drift of 5% or more and whose thirds are `matched`:
-   - Without a late fade, the drift points to heat, fluids or aerobic fitness.
-   - With one (contact time up 5% or more, or the step 3% or more shorter), it points to the legs' durability.
+3. **Heart-rate drift with form.** For a steady run of any length whose analysis gives drift of 5% or more and whose thirds are `matched`:
+   - With contact time up 5% or more, or the step 3% or more shorter with cadence within 2 steps a minute, the drift points to the legs' durability.
+   - Otherwise it points to heat, fluids or aerobic fitness.
 
 A third with a `pause_s` of a minute or more says so where its pace is used.
 
