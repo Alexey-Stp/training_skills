@@ -42,7 +42,7 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 | Always | Run adds | Bike adds | Swim adds |
 |---|---|---|---|
-| duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes or SWOLF, and any equipment (paddles, pull buoy, fins) |
+| duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes per length, stroke rate and SWOLF, and any equipment (paddles, pull buoy, fins) |
 
 ## Device detail
 
@@ -57,7 +57,7 @@ The device detail holds the watch's own estimates. They go in Notes, never in Ex
 
 **Reps from the file.** For a ride whose `file.laps` follow the planned session's steps (one lap per step, in order), judge each rep against its target: Execution gives the size of each miss, and Splits gives one line per block with the range across its reps, naming any rep that missed. Laps that do not follow the steps, such as auto-laps on an outdoor ride, are not used.
 
-A swim's training effect is never used. Its strokes and SWOLF go on the Splits lines as [swim.md](swim.md) says, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
+A swim's training effect is never used. Its stroke figures go on the Splits lines and in Notes as [swim.md](swim.md) says, and are compared only like for like, as it says there. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
 
 These thresholds are conventions, to be tuned to the athlete after about four weeks of reviews. An athlete rule replaces any of them.
 
@@ -108,7 +108,7 @@ Several activities in one request: one message per activity, in the order of the
 | ✅ 🟡 ❌ | Execution | one line per target and cap, with the figure. ✅ met. 🟡 missed for part of the session. ❌ missed for most of it. For a cap, time in the target range is time under the cap |
 | ⏱ | Splits | reps and sets: one line each. A swim: as `swim.md` gives them. A steady session: only the splits that show where it changed, on one or two lines; all of them only when the splits are the finding. An athlete rule can switch this off for a kind of session |
 | 📶 | Zones | one line: the share of the time in each zone, in percent, for power or pace zones and then for heart-rate zones. Leave out a zone under 2%, and a set of zones the analysis does not give |
-| 🧠 | Notes | the coach's read, one to three lines: what went well, what to work on and how, and what it means for the block where the figures show that; with a comparison to the last session of the same kind where the day plans hold one, and any athlete limit the session passed, or one it could not be checked against because a score is missing |
+| 🧠 | Notes | the coach's read, one to three lines: what went well, what to work on and how, and what it means for the block where the figures show that; with a comparison to the last session of the same kind where the day plans hold one (for a swim, as [swim.md](swim.md) gives it), and any athlete limit the session passed, or one it could not be checked against because a score is missing |
 | ➡️ | Next | what stands, and what to do differently next time |
 | 📍 | Context | phase and week of the block, which session of the week this was, the week so far |
 
@@ -153,7 +153,7 @@ What goes on the activity in intervals.icu. The page there already shows the num
 - **First line:** the verdict in words, and in one sentence whether the session did what it was for. For an unplanned activity: what it was and what it cost.
 - **What went well:** one thing, with the figure or two that show it.
 - **What to work on:** one thing, with its figure, why it matters, and what to do next time in terms the athlete can act on mid-session ("when heart rate reaches 168, ease 5 s/km").
-- **Against last time:** the comparison with the last session of the same kind, where the day plans hold one, and what the two together say.
+- **Against last time:** the comparison with the last session of the same kind, where the day plans hold one (for a swim, as [swim.md](swim.md) gives it), and what the two together say.
 - **Zones:** the zones of the message's Zones section, here with minutes and percent, one line for each set of zones. This is the one block of figures the note carries. A set of zones the description above the note already gives is left out of the note.
 - **Next:** the message's Next line, naming the planned sessions it concerns.
 
