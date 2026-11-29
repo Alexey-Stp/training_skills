@@ -153,7 +153,7 @@ What goes on the activity in intervals.icu. The page there already shows the num
 - **First line:** the verdict in words, and in one sentence whether the session did what it was for. For an unplanned activity: what it was and what it cost.
 - **What went well:** one thing, with the figure or two that show it.
 - **What to work on:** one thing, with its figure, why it matters, and what to do next time in terms the athlete can act on mid-session ("when heart rate reaches 168, ease 5 s/km").
-- **Against last time:** the comparison with the last session of the same kind, where the day plans hold one (for a swim, as [swim.md](swim.md) gives it), and what the two together say.
+- **Against last time:** first what the two together say, in a sentence, then the comparison with the last session of the same kind that shows it, where the day plans hold one (for a swim, as [swim.md](swim.md) gives it), each figure with what it means.
 - **Zones:** the zones of the message's Zones section, here with minutes and percent, one line for each set of zones. This is the one block of figures the note carries. A set of zones the description above the note already gives is left out of the note.
 - **Next:** the message's Next line, naming the planned sessions it concerns.
 
@@ -170,7 +170,7 @@ What went well: reps 1 to 3 sat within 2 s/km of target with heart rate flat at 
 
 What to work on: in rep 4 you slowed by 11 s/km while heart rate climbed to the cap. That is the effort going past threshold while the pace falls short of it. Next time, when heart rate reaches 168 in a rep, ease 5 s/km and finish the rep.
 
-Against last time: the same fade, rep 4 at 4:19 then and 4:21 now. Twice running says the fourth rep is the limit for now, not a bad day.
+Against last time: twice running the fourth rep is where it fades, so that is your limit for now, not a bad day. Rep 4 ran 4:19 then and 4:21 now.
 
 Zones, pace: Z2 34 min (52%) · Z3 8 (12%) · Z4 24 (36%)
 Zones, heart rate: Z2 31 min (47%) · Z3 10 (15%) · Z4 25 (38%)
