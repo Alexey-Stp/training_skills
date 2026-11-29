@@ -46,7 +46,7 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 ## Device detail
 
-The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
+The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. The `file` block is the exception: its laps and sets are measured, not estimated, and are used in Execution and Splits as "Reps from the file" and [swim.md](swim.md) say, outside the device lines. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
 
 1. **Intensity creep.** A planned easy or endurance run or ride labelled `tempo_plus`, with `training_effect.trusted` true: one line saying the device rates it as that label, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard. Leave it out when the analysis shows a heart-rate glitch, since the label rests on heart rate.
 2. **Fatigue.** Performance condition at −3 or lower in the first half, or 5 points or more below its first value at its lowest, says the athlete was below their normal fitness that day. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session. One line, with the figures.
@@ -191,4 +191,4 @@ If the data index lists the naming question, run that command. Otherwise write t
 ## Boundaries
 
 - The plan and the calendar's planned sessions are left as they are.
-- Every figure in a review comes from the analysis or the plan. One that is missing is named as missing.
+- Every figure in a review comes from the analysis, the device detail or the plan. One that is missing is named as missing.
