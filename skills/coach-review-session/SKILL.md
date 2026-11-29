@@ -48,13 +48,17 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 **Gaps.** The gap between two sessions of any sport is the second's `start` minus the end of the first, which is its `start` plus `elapsed_s`. Without `elapsed_s`, use `duration_s` and call the gap approximate.
 
+**Easy sessions over time.** A planned easy session that runs up to 10% past its planned time, with heart rate under its cap, is done as planned: the extra minutes are said once, in a clause, never as a miss. An athlete rule that caps the session another way, such as a distance cap, still applies.
+
+**Strap readings.** In a run, when a km in the first 15 minutes averages 15 beats or more above a later km run at the same or a faster moving pace, the early heart rate was the strap (dry pads, or poor contact on a cold start), not effort. Leave those readings out of caps and findings, say so once, and give the fix: wet the strap's pads before the start.
+
 ## Device detail
 
 The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. The `file` block is the exception: its laps and sets are measured, not estimated, and are used in Execution and Splits as "Reps from the file" and [swim.md](swim.md) say, outside the device lines. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
 
 1. **Intensity creep.** A planned easy or endurance run or ride labelled `tempo_plus`, with `training_effect.trusted` true: one line saying the device rates it as that label, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard. Leave it out when the analysis shows a heart-rate glitch, since the label rests on heart rate.
 2. **Fatigue.** Performance condition at −3 or lower in the first half, or 5 points or more below its first value at its lowest, says the athlete was below their normal fitness that day. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session. One line, with the figures.
-3. **Form.** For a run with `dynamics` or `run`: one line at most, as [run.md](run.md) gives it.
+3. **Form.** For a run with `dynamics` or `run`: one line, as [run.md](run.md) gives it; a steady run with `dynamics` always has one.
 4. **Label against purpose.** A key run or ride whose label does not match its purpose (a threshold session labelled VO2 max, say): what it trained instead.
 5. **Surges.** An anaerobic effect of 2.0 or more on a session planned as aerobic, only where `indoor` is true or the sport is a run. Outdoor rides are left out, since traffic and hills cause surges.
 6. **Drinking.** For a session over 60 minutes with `sweat_ml`: the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
@@ -74,6 +78,8 @@ Say what it was and what it cost: sport, duration, load, and how it sits against
 A race has a planned session (its form is in `coach-format`), so it is reviewed like any other, with the goal in place of the targets: the verdict is against the goal, Execution gives the result against it and the pacing (first half against second, or each leg and transition of a triathlon), and Next gives the easy days its priority calls for ("Races" in `coach-rules`). Where a triathlon arrives as several activities, one review covers them all. A race the day plan does not hold is reviewed as unplanned, with a line saying it looks like a race and offering setup to add it to the profile.
 
 A brick is two activities and two reviews; the run's Notes say that it followed the ride.
+
+**One session in two activities.** When the watch split one session into two activities of the same sport (it switched off or crashed, or was stopped by mistake), the second starting within 10 minutes of the first one's end ("Gaps" under "Figures"), it is one session. Review the two together, once, against the plan, and never as the athlete choosing to carry on: a watch that restarted has lost its distance and time alerts. An activity merged afterwards from such files is the same session, and the restart in it is a stop.
 
 ## Planned session with no activity
 
@@ -112,7 +118,7 @@ Several activities in one request: one message per activity, in the order of the
 | ✅ 🟡 ❌ | Execution | one line per target and cap, with the figure. ✅ met. 🟡 missed for part of the session. ❌ missed for most of it. For a cap, time in the target range is time under the cap |
 | ⏱ | Splits | reps and sets: one line each. A swim: as `swim.md` gives them. A steady session: only the splits that show where it changed, on one or two lines; all of them only when the splits are the finding. An athlete rule can switch this off for a kind of session |
 | 📶 | Zones | one line: the share of the time in each zone, in percent, for power or pace zones and then for heart-rate zones. Leave out a zone under 2%, and a set of zones the analysis does not give |
-| 🧠 | Notes | the coach's read, one to three lines: what went well, what to work on and how, and what it means for the block where the figures show that; with a comparison to the last session of the same kind where the day plans hold one (for a swim, as [swim.md](swim.md) gives it; a run may add form, as [run.md](run.md) gives it), and any athlete limit the session passed, or one it could not be checked against because a score is missing |
+| 🧠 | Notes | the coach's read, one to three lines: what went well, what to work on and how, and what it means for the block where the figures show that; with a comparison to the last session of the same kind where the day plans hold one (for a swim, as [swim.md](swim.md) gives it; a run adds form, as [run.md](run.md) gives it), and any athlete limit the session passed, or one it could not be checked against because a score is missing |
 | ➡️ | Next | what stands, and what to do differently next time |
 | 📍 | Context | phase and week of the block, which session of the week this was, the week so far |
 
@@ -157,7 +163,8 @@ What goes on the activity in intervals.icu. The page there already shows the num
 - **First line:** the verdict in words, and in one sentence whether the session did what it was for. For an unplanned activity: what it was and what it cost.
 - **What went well:** one thing, with the figure or two that show it.
 - **What to work on:** one thing, with its figure, why it matters, and what to do next time in terms the athlete can act on mid-session ("when heart rate reaches 168, ease 5 s/km").
-- **Against last time:** first what the two together say, in a sentence, then the comparison with the last session of the same kind that shows it, where the day plans hold one (for a swim, as [swim.md](swim.md) gives it; a run may add form, as [run.md](run.md) gives it), each figure with what it means.
+- **Running form:** for a run, its form line from [run.md](run.md), in a sentence or two, wherever run.md gives one. Label it "Running form", never "Form", which is training form in the figures above the note.
+- **Against last time:** first what the two together say, in a sentence, then the comparison with the last session of the same kind that shows it, where the day plans hold one (for a swim, as [swim.md](swim.md) gives it; a run adds form, as [run.md](run.md) gives it), each figure with what it means.
 - **Zones:** the zones of the message's Zones section, here with minutes and percent, one line for each set of zones. This is the one block of figures the note carries. A set of zones the description above the note already gives is left out of the note.
 - **Next:** the message's Next line, naming the planned sessions it concerns.
 
