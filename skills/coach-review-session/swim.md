@@ -4,7 +4,7 @@ Read from `coach-review-session` before writing a swim's Splits, Execution or na
 
 ## Splits and Execution
 
-A swim is its sets, so the Splits section lays out all of them, in order, from the laps: what the set was, pace per 100 m (a range across the reps), rest, heart rate, and SWOLF or strokes where the laps hold them; where they don't, the device detail's session averages, marked as averages. Name drills and equipment on the set's line. Execution then judges against the planned session's `Sets:` line, set by set (without laps, say that the sets could not be checked), and gives only the size of each miss (reps short, seconds off the range, rest over the plan, beats over the cap). A set the plan did not have is named in Notes and counts toward the verdict and the caps.
+A swim is its sets, so the Splits section lays out all of them, in order, from the laps: what the set was, pace per 100 m (a range across the reps), rest, heart rate, and SWOLF or strokes where the laps hold them; where they don't, the device detail's session averages, once, on the main set's line, marked as averages. Name drills and equipment on the set's line. Execution then judges against the planned session's `Sets:` line, set by set (without laps, say that the sets could not be checked), and gives only the size of each miss (reps short, seconds off the range, rest over the plan, beats over the cap). A set the plan did not have is named in Notes and counts toward the verdict and the caps.
 
 ```
 ⏱ Sets (pace per 100 m · rest · HR)

@@ -46,18 +46,16 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 ## Device detail
 
-The device detail holds the watch's own estimates. Each one can add a line to Execution or Notes; none decides the verdict alone, and none changes a count in `coach-rules`. A `null` value, or a block the device does not record, is left out without comment.
+The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
 
-- **Stimulus.** For a run or a ride whose `training_effect.trusted` is true, compare the label with the planned session's purpose.
-  - A planned easy or endurance session labelled `tempo_plus` gets the Execution line `🟡 Intensity creep: the device rates it <label>`, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard.
-  - A key session whose label does not match its purpose (a threshold session labelled VO2 max, say) gets one Notes line on what it trained instead.
-  - An anaerobic effect of 2.0 or more on a run or an indoor ride planned as aerobic: one Notes line on surges. Outdoor rides are left out, since traffic and hills cause them.
-  - A swim's training effect is never used.
-- **Fatigue.** Performance condition at −3 or lower in the first half, or falling 5 points or more from its first value, says the athlete was below their normal fitness that day: one Notes line with the figures. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session.
-- **Form late in a long run.** For a run with `dynamics` whose two thirds are within 10 s/km of each other: ground contact up 10 ms or more, or cadence down 3 spm or more, in the last third against the middle third means form faded late. Say it as a sign of fatigue for pacing and fuelling, not as an injury warning.
-- **Drinking.** For a session over 60 minutes with `sweat_ml`: one Notes line with the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
-- **Swim.** `swim.swolf` and `swim.strokes_per_length` go on the Splits line where the laps lack them, marked as session averages. Compare them only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests.
-- The device's load is not the load, and is not shown.
+1. **Intensity creep.** A planned easy or endurance run or ride labelled `tempo_plus`, with `training_effect.trusted` true: one line saying the device rates it as that label, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard. Leave it out when the analysis shows a heart-rate glitch, since the label rests on heart rate.
+2. **Fatigue.** Performance condition at −3 or lower in the first half, or 5 points or more below its first value at its lowest, says the athlete was below their normal fitness that day. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session. One line, with the figures.
+3. **Form late in a long run.** For a run with `dynamics` whose two thirds are within 10 s/km of each other: ground contact up 10 ms or more, or cadence down 3 spm or more, in the last third against the middle third means form faded late. Say it as a sign of fatigue for pacing and fuelling, not as an injury warning.
+4. **Label against purpose.** A key run or ride whose label does not match its purpose (a threshold session labelled VO2 max, say): what it trained instead.
+5. **Surges.** An anaerobic effect of 2.0 or more on a session planned as aerobic, only where `indoor` is true or the sport is a run. Outdoor rides are left out, since traffic and hills cause surges.
+6. **Drinking.** For a session over 60 minutes with `sweat_ml`: the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
+
+A swim's training effect is never used. Its `swim.swolf` and `swim.strokes_per_length` go once on the main set's Splits line where the laps lack them, marked as session averages, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
 
 These thresholds are conventions, to be tuned to the athlete after about four weeks of reviews. An athlete rule replaces any of them.
 
@@ -94,7 +92,7 @@ Two rules decide what goes in the sections:
 - **The message stands alone.** The athlete reading it does not have the activity page open, so the Figures line carries the headline numbers once. Everything after it gives what the page cannot: the plan, the comparison, the meaning.
 - **Say each fact once.** The Figures line gives numbers for the whole activity, Execution one per target and cap, Splits one per rep or set. The same number for the same thing is given in one of them, and comes back in Notes only where a line there says what it means.
 
-Sections, in this order, each opened by its sign. Leave a section out when it has nothing to add. The message alone may end with up to three more lines: the effort question, `ℹ️ Basic figures` when the data came straight from intervals.icu, and `⚠️ Note not saved to intervals.icu` when the coach's note could not be written after one retry.
+Sections, in this order, each opened by its sign. Leave a section out when it has nothing to add. The message alone may end with up to four more lines: the effort question, `ℹ️ Basic figures` when the data came straight from intervals.icu, `⚠️ Note not saved to intervals.icu` when the coach's note could not be written after one retry, and `⚠️ Device key needs renewing` when the device detail failed for that reason.
 
 Several activities in one request: one message per activity, in the order of the day. The readiness line, fitness and form, and the Context line appear once, on the first. The effort question and the `ℹ️` line come once, at the end of the last message, and the question names each activity still without a score.
 
