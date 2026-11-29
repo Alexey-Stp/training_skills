@@ -42,7 +42,7 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 | Always | Run adds | Bike adds | Swim adds |
 |---|---|---|---|
-| duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes or SWOLF, and any equipment (paddles, pull buoy, fins) |
+| duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes per length, stroke rate and SWOLF, and any equipment (paddles, pull buoy, fins) |
 
 ## Device detail
 
@@ -57,7 +57,7 @@ The device detail holds the watch's own estimates. They go in Notes, never in Ex
 
 **Reps from the file.** For a ride whose `file.laps` follow the planned session's steps (one lap per step, in order), judge each rep against its target: Execution gives the size of each miss, and Splits gives one line per block with the range across its reps, naming any rep that missed. Laps that do not follow the steps, such as auto-laps on an outdoor ride, are not used.
 
-A swim's training effect is never used. Its strokes and SWOLF go on the Splits lines as [swim.md](swim.md) says, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
+A swim's training effect is never used. Its stroke figures go on the Splits lines and in Notes as [swim.md](swim.md) says, and are compared only like for like, as it says there. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
 
 These thresholds are conventions, to be tuned to the athlete after about four weeks of reviews. An athlete rule replaces any of them.
 
