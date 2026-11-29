@@ -43,21 +43,21 @@ Done when the week plan holds "Actual vs plan" and is closed, and the athlete ha
 
 The device week holds the watch's estimates for the week. They are notes: none changes a count, a limit, or the status check's answer, and a `null` block is left out without comment.
 
-1. **Intensity creep.** The planned easy sessions that the device labelled `tempo_plus`, counting trusted, counted sessions only, with their days. One line in Flags. With two or more in the week, say that easy runs and rides get a heart-rate cap next week.
-2. **HRV.** One line in Flags when the seven-night average sat outside the band on 3 or more days of a load week, or there were 2 or more low nights. With either, suggest bringing the block's easy week forward, as a plan update through `coach-adjust`.
+1. **Intensity creep.** The planned easy sessions that the device labelled `tempo_plus`, counting trusted, counted sessions only, matched to the day plans, with their days. With one or more, one line in Flags; with none, nothing. With two or more, say that easy runs and rides get a heart-rate cap next week, and write the count in "Actual vs plan" as `Intensity creep: <n>`.
+2. **HRV.** In a load week, one line in Flags when the seven-night average sat below the band on 3 or more days, or there were 2 or more low nights. With either, suggest bringing the block's easy week forward, as a plan update through `coach-adjust`. Days above the band are not a reason for that.
 3. **Sleep.** One line in Flags when 2 or more nights were under 7 h, or the week's average was more than 1 h under the norm.
 4. **Device load per sport:** one line after the totals, marked as the device's own scale and never added to load.
 5. **VO2 max:** a change of 2 points or more over 4 weeks, for run or bike, is one supporting fact in the status check, never its answer. A smaller change is noise and is left out.
 
-Flags from the device week come after the limits and the subjective log, and there are at most three of them.
+Flags from the device week come after the limits and the subjective log.
 
 ## Actual vs plan
 
-In the file, a table is right. One row per sport and a total: planned hours and load (as first approved, and after changes when different), done hours and load. Below it: sessions done, partly done and missed, by name; the flags and any limit passed; monotony and ramp; the status check; any suggestion made.
+In the file, a table is right. One row per sport and a total: planned hours and load (as first approved, and after changes when different), done hours and load. Below it: sessions done, partly done and missed, by name; the device's load per sport, when the device week gives it; the flags and any limit passed; monotony and ramp; the status check; any suggestion made.
 
 ## Message shape
 
-Short enough for a phone screen, plain lines, no tables. In this order: one line for the week as a whole; totals; sessions; flags, limits passed first; load state; status check; what is suggested. When the block has ended, add one last line saying so with its headline.
+Short enough for a phone screen, plain lines, no tables. In this order: one line for the week as a whole; totals, with the device's load per sport as their last line; sessions; flags, limits passed first; load state; status check; what is suggested. When the block has ended, add one last line saying so with its headline.
 
 ```
 Week 1 to 7 Feb: 9:10 of 9:45 h, load 505 of 528.
@@ -82,6 +82,6 @@ Suggest: run setup. Run threshold in intervals.icu (4:05) differs from your prof
 
 ## Boundaries
 
-- Every figure comes from the week summary, the load state, an activity's analysis, the plans or the day plans. One that is missing is named as missing.
+- Every figure comes from the week summary, the load state, an activity's analysis, the device week, the plans or the day plans. One that is missing is named as missing.
 - Fitness, fatigue and form are reported, never offered as a target or a forecast of performance.
 - This skill writes two things to the week plan and, at a block's end, two to the month plan. Planned sessions, the calendar and the athlete profile are left as they are.
