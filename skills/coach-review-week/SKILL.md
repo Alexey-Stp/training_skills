@@ -18,7 +18,7 @@ The review reports. Plans change through `coach-adjust`, the athlete profile thr
 ## Steps
 
 1. **Load.** Use `coach-data` to find the data folder and refresh. Read the week plan with its "Changes", the week's seven day plans (planned sessions, readiness verdicts, "How I felt", session reviews), this week's row in the month plan, and the tests the season plan marks: a note on a week, or a date in a hand-written plan. Load the rules through `coach-rules`.
-2. **Get the figures** from `coach-data`: the week summary, the load state, and the analysis of each swim, bike and run activity of the week, for its time in zones.
+2. **Get the figures** from `coach-data`: the week summary, the load state, the analysis of each swim, bike and run activity of the week, for its time in zones, and the device week where the data index lists that question.
 3. **Compare** what was done against two plans: the week as first approved, and the week as it stood after its "Changes". Say both where they differ.
 4. **Count the sessions.** Each planned session is done, partly done, or missed. A planned session with no activity is missed, and is shown as missed. Missed load stays missed: the review proposes no make-up, this week or next. The one exception, while the week is still running, is the single move the "Missed session" limit in `coach-rules` allows for a key session or a test. If the athlete asks for one, say that it stays missed and that next week is planned on its own terms.
 5. **Totals.** Hours and load per sport against target, run load on its own line, and the share of easy and hard sessions among swim, bike and run, with strength left out of the count and hard swims shown on their own. Count by the rule in `coach-rules` from what was done; where the week summary's counts differ, give the rule's count and name the difference. In single-sport mode, activities in other sports count in total load and are shown as unplanned.
@@ -39,13 +39,25 @@ Done when the week plan holds "Actual vs plan" and is closed, and the athlete ha
 
 `coach-plan-week` reads the week's subjective scores through this review.
 
+## Device week
+
+The device week holds the watch's estimates for the week. They are notes: none changes a count, a limit, or the status check's answer, and a `null` block is left out without comment.
+
+1. **Intensity creep.** The planned easy sessions that the device labelled `tempo_plus`, counting trusted, counted sessions only, matched to the day plans, with their days. With one or more, one line in Flags; with none, nothing. With two or more, say that easy runs and rides get a heart-rate cap next week, and write the count in "Actual vs plan" as `Intensity creep: <n>`.
+2. **HRV.** In a load week, one line in Flags when the seven-night average sat below the band on 3 or more days, or there were 2 or more low nights. With either, suggest bringing the block's easy week forward, as a plan update through `coach-adjust`. Days above the band are not a reason for that.
+3. **Sleep.** One line in Flags when 2 or more nights were under 7 h, or the week's average was more than 1 h under the norm.
+4. **Device load per sport:** one line after the totals, marked as the device's own scale and never added to load.
+5. **VO2 max:** a change of 2 points or more over 4 weeks, for run or bike, is one supporting fact in the status check, never its answer. A smaller change is noise and is left out.
+
+Flags from the device week come after the limits and the subjective log.
+
 ## Actual vs plan
 
-In the file, a table is right. One row per sport and a total: planned hours and load (as first approved, and after changes when different), done hours and load. Below it: sessions done, partly done and missed, by name; the flags and any limit passed; monotony and ramp; the status check; any suggestion made.
+In the file, a table is right. One row per sport and a total: planned hours and load (as first approved, and after changes when different), done hours and load. Below it: sessions done, partly done and missed, by name; the device's load per sport, when the device week gives it; the flags and any limit passed; monotony and ramp; the status check; any suggestion made.
 
 ## Message shape
 
-Short enough for a phone screen, plain lines, no tables. In this order: one line for the week as a whole; totals; sessions; flags, limits passed first; load state; status check; what is suggested. When the block has ended, add one last line saying so with its headline.
+Short enough for a phone screen, plain lines, no tables. In this order: one line for the week as a whole; totals, with the device's load per sport as their last line; sessions; flags, limits passed first; load state; status check; what is suggested. When the block has ended, add one last line saying so with its headline.
 
 ```
 Week 1 to 7 Feb: 9:10 of 9:45 h, load 505 of 528.
@@ -70,6 +82,6 @@ Suggest: run setup. Run threshold in intervals.icu (4:05) differs from your prof
 
 ## Boundaries
 
-- Every figure comes from the week summary, the load state, an activity's analysis, the plans or the day plans. One that is missing is named as missing.
+- Every figure comes from the week summary, the load state, an activity's analysis, the device week, the plans or the day plans. One that is missing is named as missing.
 - Fitness, fatigue and form are reported, never offered as a target or a forecast of performance.
 - This skill writes two things to the week plan and, at a block's end, two to the month plan. Planned sessions, the calendar and the athlete profile are left as they are.
