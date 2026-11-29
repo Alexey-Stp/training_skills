@@ -4,7 +4,9 @@ Read from `coach-review-session` before writing a swim's Splits, Execution or na
 
 ## Splits and Execution
 
-A swim is its sets, so the Splits section lays out all of them, in order, from the laps: what the set was, pace per 100 m (a range across the reps), rest, heart rate, and SWOLF or strokes where the laps hold them; where they don't, the device detail's session averages, once, on the main set's line, marked as averages. Name drills and equipment on the set's line. Execution then judges against the planned session's `Sets:` line, set by set (without laps, say that the sets could not be checked), and gives only the size of each miss (reps short, seconds off the range, rest over the plan, beats over the cap). A set the plan did not have is named in Notes and counts toward the verdict and the caps.
+A swim is its sets, so the Splits section lays out all of them, in order, from the laps: what the set was, pace per 100 m (a range across the reps), rest, heart rate, and strokes per length and SWOLF for each set: from the device detail's `file.sets` where it has them, otherwise from the laps; with neither, the device detail's session averages, once, on the main set's line, marked as averages. Rest comes from `rest_after_s` where the laps lack it. Name drills and equipment on the set's line. Execution then judges against the planned session's `Sets:` line, set by set (without laps, say that the sets could not be checked), and gives only the size of each miss (reps short, seconds off the range, rest over the plan, beats over the cap). A set the plan did not have is named in Notes and counts toward the verdict and the caps.
+
+Within repeats of one set (3×300, say), SWOLF up by 1 or more, or strokes per length up by 1 or more, from the first rep to the last is a fade: one Notes line with the figures. Pull-buoy and paddle sets are not compared with swum sets; the file does not know the equipment, so take it from the plan's `Sets:` line. A set's heart rate in the file is wrist heart rate in water and is not judged.
 
 ```
 ⏱ Sets (pace per 100 m · rest · HR)

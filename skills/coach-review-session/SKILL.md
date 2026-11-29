@@ -55,7 +55,9 @@ The device detail holds the watch's own estimates. They go in Notes, never in Ex
 5. **Surges.** An anaerobic effect of 2.0 or more on a session planned as aerobic, only where `indoor` is true or the sport is a run. Outdoor rides are left out, since traffic and hills cause surges.
 6. **Drinking.** For a session over 60 minutes with `sweat_ml`: the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
 
-A swim's training effect is never used. Its `swim.swolf` and `swim.strokes_per_length` go once on the main set's Splits line where the laps lack them, marked as session averages, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
+**Reps from the file.** For a ride whose `file.laps` follow the planned session's steps (one lap per step, in order), judge each rep against its target: Execution gives the size of each miss, and Splits gives one line per block with the range across its reps, naming any rep that missed. Laps that do not follow the steps, such as auto-laps on an outdoor ride, are not used.
+
+A swim's training effect is never used. Its strokes and SWOLF go on the Splits lines as [swim.md](swim.md) says, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
 
 These thresholds are conventions, to be tuned to the athlete after about four weeks of reviews. An athlete rule replaces any of them.
 
