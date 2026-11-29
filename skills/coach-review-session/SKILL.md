@@ -46,7 +46,7 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 
 ## Device detail
 
-The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
+The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. The `file` block is the exception: its laps and sets are measured, not estimated, and are used in Execution and Splits as "Reps from the file" and [swim.md](swim.md) say, outside the device lines. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
 
 1. **Intensity creep.** A planned easy or endurance run or ride labelled `tempo_plus`, with `training_effect.trusted` true: one line saying the device rates it as that label, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard. Leave it out when the analysis shows a heart-rate glitch, since the label rests on heart rate.
 2. **Fatigue.** Performance condition at −3 or lower in the first half, or 5 points or more below its first value at its lowest, says the athlete was below their normal fitness that day. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session. One line, with the figures.
@@ -55,7 +55,9 @@ The device detail holds the watch's own estimates. They go in Notes, never in Ex
 5. **Surges.** An anaerobic effect of 2.0 or more on a session planned as aerobic, only where `indoor` is true or the sport is a run. Outdoor rides are left out, since traffic and hills cause surges.
 6. **Drinking.** For a session over 60 minutes with `sweat_ml`: the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
 
-A swim's training effect is never used. Its `swim.swolf` and `swim.strokes_per_length` go once on the main set's Splits line where the laps lack them, marked as session averages, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
+**Reps from the file.** For a ride whose `file.laps` follow the planned session's steps (one lap per step, in order), judge each rep against its target: Execution gives the size of each miss, and Splits gives one line per block with the range across its reps, naming any rep that missed. Laps that do not follow the steps, such as auto-laps on an outdoor ride, are not used.
+
+A swim's training effect is never used. Its strokes and SWOLF go on the Splits lines as [swim.md](swim.md) says, and are compared only with swims in the same pool at a similar pace. `fastest_100_s` and `fastest_400_s` are benchmarks between tests, not tests. The device's load is not the load, and is not shown.
 
 These thresholds are conventions, to be tuned to the athlete after about four weeks of reviews. An athlete rule replaces any of them.
 
@@ -189,4 +191,4 @@ If the data index lists the naming question, run that command. Otherwise write t
 ## Boundaries
 
 - The plan and the calendar's planned sessions are left as they are.
-- Every figure in a review comes from the analysis or the plan. One that is missing is named as missing.
+- Every figure in a review comes from the analysis, the device detail or the plan. One that is missing is named as missing.
