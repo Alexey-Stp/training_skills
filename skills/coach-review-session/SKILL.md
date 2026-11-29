@@ -44,6 +44,8 @@ An empty stub ends at step 2, and an effort answer that comes later ends with it
 |---|---|---|---|
 | duration, distance where the sport has one, average and maximum heart rate, load, time in zones, time in the target range, effort | average pace; pace and heart rate per rep; heart-rate drift for a steady run | average and normalised power; power per interval; heart-rate drift for a steady ride | per set: distance, pace per 100 m, rest, heart rate, strokes per length, stroke rate and SWOLF, and any equipment (paddles, pull buoy, fins) |
 
+**Stops.** A run's pace is moving pace: `splits_km` leaves stops out of each km's pace and gives them as `stopped_s`. A km with `stopped_s` of 30 or more had a stop. Name the stop where that km's pace matters, and never read it as a slow km or an uneven rhythm. The time between two sessions comes from the first one's `elapsed_s`, never from `duration_s`, which is moving time.
+
 ## Device detail
 
 The device detail holds the watch's own estimates. They go in Notes, never in Execution: none decides the verdict, and none changes a count in `coach-rules`. The `file` block is the exception: its laps and sets are measured, not estimated, and are used in Execution and Splits as "Reps from the file" and [swim.md](swim.md) say, outside the device lines. They share the Notes limit with the coach's own read, so at most two Notes lines come from them, taken in the order of the list below. Where Body Battery also goes in Next, that line is outside the limit. A `null` value, or a block the device does not record, is left out without comment. A label is said in words: Tempo, Lactate threshold, VO2 max.
