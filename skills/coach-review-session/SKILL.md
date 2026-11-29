@@ -50,7 +50,7 @@ The device detail holds the watch's own estimates. They go in Notes, never in Ex
 
 1. **Intensity creep.** A planned easy or endurance run or ride labelled `tempo_plus`, with `training_effect.trusted` true: one line saying the device rates it as that label, even when its time in zones keeps it easy. "Hard sessions and hard days" still decides whether it counts as hard. Leave it out when the analysis shows a heart-rate glitch, since the label rests on heart rate.
 2. **Fatigue.** Performance condition at −3 or lower in the first half, or 5 points or more below its first value at its lowest, says the athlete was below their normal fitness that day. Stamina ending under 60% after a planned easy session marks it as costly. Body Battery under 25 at the start goes in Notes, and in Next when the coming days hold a hard session. One line, with the figures.
-3. **Form.** For a run with `dynamics` or `run`: one line at most, as [run.md](run.md) gives it (form faded late in a long run, else where a speed-up came from, else heart-rate drift read with form).
+3. **Form.** For a run with `dynamics` or `run`: one line at most, as [run.md](run.md) gives it.
 4. **Label against purpose.** A key run or ride whose label does not match its purpose (a threshold session labelled VO2 max, say): what it trained instead.
 5. **Surges.** An anaerobic effect of 2.0 or more on a session planned as aerobic, only where `indoor` is true or the sport is a run. Outdoor rides are left out, since traffic and hills cause surges.
 6. **Drinking.** For a session over 60 minutes with `sweat_ml`: the loss per hour and a drinking target for a session like it, below the loss and never above it, so that weight loss stays under 2% of body weight.
