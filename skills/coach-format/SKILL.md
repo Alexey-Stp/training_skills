@@ -39,25 +39,20 @@ Five sections, filled in as the day goes on:
 
 ## A planned session
 
-Fixed fields, in this order: sport, duration, planned load, purpose, targets, caps, calendar. The title is the heading, with the session's number. A session keeps its number for as long as it stays on its day, because its calendar event is found by it: a removed session's number is not reused that day, and a new session takes the next unused one. Write `none` for an empty field. Then the steps in intervals.icu workout text, in a code block, so calendar sync publishes them as written.
+Fixed fields, in this order: sport, duration, planned load, purpose, targets, caps, calendar. The heading is the session's number, then its title. A session keeps its number for as long as it stays on its day, because its calendar event is found by it: a removed session's number is not reused that day, and a new session takes the next unused one. Write `none` for an empty field.
+
+Then the steps, in a code block, in intervals.icu workout text: read [workout-text.md](workout-text.md) before writing them. The steps are part of the plan the athlete approves, and calendar sync publishes them as written, so they add up to the session's duration and say what its fields say: a test's warm-up efforts are steps, and an all-out effort is a free ride.
 
 Between the fields and the steps, plain lines with no dash, each only when it applies:
 
 - `Where and when:` the start time and place of a session someone else organises.
 - `Fuel:` where the fuelling default in `coach-rules` calls for it: carbohydrate per hour and when to start.
-- `Anchors:` for each figure in the targets, the caps or a `Sets:` line that was worked out from an anchor: what the figure is, the percentages, the anchor and its value, for example `Anchors: intervals 88-94% of FTP 280 W; cap 105% of FTP 280 W`. Percentage steps in the workout text need no entry. Every session with a figure in watts, pace or heart rate carries the line, as `Anchors: none` when no figure came from an anchor; a session with no such figure has none. "Anchors in a plan" in `coach-rules` says how the line is used.
+- `Anchors:` for each figure in the targets, the caps or a `Sets:` line that was worked out from an anchor: what the figure is, the percentages, the anchor and its value, for example `Anchors: intervals 88-94% of FTP 280 W; cap 105% of FTP 280 W`. Percentage steps in the workout text need no entry; steps in watts do. Every session with a figure in watts, pace or heart rate carries the line, as `Anchors: none` when no figure came from an anchor; a session with no such figure has none. "Anchors in a plan" in `coach-rules` says how the line is used.
 - `Sets:` for a swim: the sets as they are to be swum, in the notation the review uses for a swim's name with the rest added as `r` and seconds, for example `Sets: 300 / 4x50 drill r20 / 5x200 @1'52-1'55 r30 / 100`. This line is the plan for the swim; the steps below it are a copy in minutes for the watch.
 
 A race is a planned session with the purpose `race, priority <A, B or C>`: its sport is the race's (`triathlon` for one), its duration the expected finishing time, and its steps one line for that duration.
 
 A session moved to another day is removed from its old day and added on the new one with that day's next unused number; its old calendar event is removed and a new one published. A brick is two sessions, each with `brick with session <n>` in its purpose.
-
-Workout text, as far as it is tested:
-
-- One step per line: `- 10m 60%` is 10 minutes at 60% of threshold.
-- `m` means minutes and `s` seconds. `200m` is 200 minutes.
-- Pace targets (`65-75% Pace`) need the sport's threshold pace set in intervals.icu.
-- Distances in metres and repeats with rests are not established, so write swim steps in minutes and put the distance in the session's targets. That includes the repeat form the day plan template uses (`Main set 4x`, then its steps). Until they are, the read-back check in [calendar-sync.md](calendar-sync.md) is what catches a session that was parsed wrongly.
 
 ## A plan update
 
