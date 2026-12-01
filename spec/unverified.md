@@ -70,6 +70,19 @@ From [Garmin as secondary source][t3]. No account was signed in to during resear
 | 30 | The athlete's watch accepts structured planned sessions for all three sports; the model was not established | Note the model under equipment in the profile and check it against Garmin's support list | untested |
 | 31 | Which wellness values the Garmin sync fills in intervals.icu today | Compare one day's wellness record in intervals.icu with the same day in Garmin | untested |
 
+## Workout text for rides
+
+From the bike-workout change. Checked by publishing rides and reading their steps back.
+
+| # | Claim | How to test | Status |
+|---|---|---|---|
+| 32 | A ramp (`- 10m ramp 45-55%`, and falling, `ramp 55-45%`), cadence (`90rpm`, `85-95rpm`) and a prompt written before the duration are parsed as written; a range without `ramp` is read as a band, not a ramp | Publish and read back the steps | tested 2026-12-01 |
+| 33 | Lines above the first section are a note, not a step; a repeat header such as `Block 1 5x` repeats the steps under it, and a blank line ends it | Publish and read back the steps | tested 2026-12-01 |
+| 34 | Section headers do not mark steps: intervals.icu marks only the first step as warm-up and the last as cool-down | Read back a ride with several warm-up steps | tested 2026-12-01 |
+| 35 | A `freeride` step turns the trainer's power control off for that step | Publish one, read it back, and ride it | untested |
+| 36 | Which FTP a trainer app uses for a percentage step: intervals.icu's or its own | Compare the watts the app shows with the event's | untested |
+| 37 | A figure with a unit inside a prompt (`110%`, `3m`) is taken for the step's own target or duration | Publish one and read it back | untested |
+
 ## Coaching research
 
 From [best-practice coaching][t5]: several sources were cited from memory or checked at abstract level only. The list is in the research file's "Not verified" section on the `research/coaching-best-practice` branch. The numbers in [coaching-rules](skills/coaching-rules.md) are defaults the athlete rules can override, and the ones marked as convention are labelled so. How to test: re-read each listed source in full before a number is relied on.

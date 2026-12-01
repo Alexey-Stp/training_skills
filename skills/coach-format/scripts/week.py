@@ -66,13 +66,25 @@ def short_target(t: str) -> str:
 
 
 def short_step(line: str) -> str:
-    """'- 10m 180w' -> '10@180'; '- 20s Rest' -> '20s@Rest'."""
-    m = re.match(r"^-\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]*)\s*(.*)$", line.strip())
+    """'- 10m 180w' -> '10@180'; '- 20s Rest' -> '20s@Rest';
+    '- Spin up 10m ramp 45-55% 90rpm' -> '10@45>55%' (prompt and cadence dropped); '- 12m freeride' -> '12@free'."""
+    text = line.strip()
+    m = re.match(r"^-\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]*)\s*(.*)$", text)
+    if not m and text.startswith("-"):
+        # a prompt comes before the duration, which then needs its unit
+        m = re.search(r"\s(\d+(?:\.\d+)?)(h|m|s)(?:\s+(.*))?$", text)
     if not m:
         return line.strip("- ").strip()
     amount, unit, target = m.groups()
     unit = "" if unit.lower() in ("m", "min", "") else unit.lower()
-    target = short_target(target)
+    target = re.sub(r"\s*\d+(?:-\d+)?\s*rpm\b", "", target or "", flags=re.I).strip()
+    ramp = re.match(r"ramp\s+(.*)$", target, re.I)
+    if ramp:
+        target = short_target(ramp.group(1)).replace("-", ">", 1)
+    elif target.lower() == "freeride":
+        target = "free"
+    else:
+        target = short_target(target)
     return f"{amount}{unit}@{target}" if target else f"{amount}{unit}"
 
 
