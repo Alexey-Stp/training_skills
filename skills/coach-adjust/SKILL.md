@@ -22,6 +22,7 @@ Every plan update is shown as before and after and waits for approval. Only a sc
    - Every limit and weekly-shape rule in `ATHLETE-RULES.md`.
    - After a gap in training, the gap default in `coach-rules`; in the three weeks before an A or B race, "Illness or a gap before a race" in `race-prep.md` instead.
    - Change as little as the reason needs.
+   - A swim, ride or run whose duration, targets or purpose change gets its code block rewritten to match, as "A planned session" in `coach-format` says.
 6. **A request that passes a limit, one of the athlete's own rules under any heading, or a check in the month plan:** show the change they asked for as before and after, name each rule it passes with the figure, say what the most is that stays inside them, and ask once whether they want to go past. An explicit yes to that question approves the change shown. This includes moving a missed session. A change that does not fit a day's available time is said to not fit; a yes does not make room.
 7. **Show the change** as before and after for each affected day, with the effect on the week's targets, in the message shape below. Ask for approval. Stop here. Accepting another skill's offer ("yes, change it") starts this skill; it does not approve a change nobody has shown yet.
 8. **On approval,** in this order, then commit:
@@ -45,6 +46,7 @@ Done when the day plans, "Changes" and the calendar agree and the athlete has be
 | Availability changed (travel, a commitment) | Re-place the affected sessions inside the new availability; what does not fit is dropped, not squeezed in. |
 | An anchor changed (from `coach-setup`, or from the daily check's anchor note) | Take every session still ahead in the week plans that exist, approved or draft, that is out of date for that anchor. "Anchors in a plan" in `coach-rules` says which those are, how to recalculate them and which of today's are left. Rewrite the figures and the `Anchors:` line. Re-publish a session only if its steps changed, and say when nothing needed sending. Percentage steps follow the threshold intervals.icu holds: read it, and when it is not the new value, say that the watch shows the old figures until the athlete changes it there. |
 | A session with figures in watts or pace and no `Anchors:` line | Take every such session still ahead. For each, show its figures as whole percentages of the current anchor value, as "Anchors in a plan" in `coach-rules` says, beside its purpose. Where the purpose names an intensity that is a zone in intervals.icu and the percentages fall outside it, say so and propose the range moved by the least that brings it inside, rounded as those rules say; otherwise the figures stay. On approval write the figures and the line; a figure an athlete rule states, and any heart-rate figure, stays as it is with no entry, and a session left with no entry gets `Anchors: none`. |
+| A session's steps are missing, or read back wrong (from calendar sync) | Write or rewrite its code block so it says what the session's fields say, its duration, load and purpose unchanged. The after line shows the new steps in a code block, whatever the session's kind. |
 | A session someone else organises is offered | Choose the option that fits and swap it for the planned session: see "An outside session". |
 | A sport cannot be done (injury) | Remove that sport's sessions for the period; nothing replaces them. If the focus sport is the one lost, change the focus; if only one sport is left, change the sport mode. Add a line to the month plan header: `<Sport> suspended <from> to <until> (<reason>)`. Then offer `coach-setup`, so the limitation and a dated exception reach the profile and later planning sees them. |
 
@@ -91,7 +93,7 @@ Both sides stay as they are until the athlete answers.
 
 ## Message shape
 
-Short enough for a phone screen, plain lines, no tables. In this order: one line naming the reason; before and after per affected day; the effect on the week; anything flagged; the request for approval.
+Short enough for a phone screen, plain lines, no tables. In this order: one line naming the reason; before and after per affected day, with the new steps of a changed hard session or test in a code block below its after line; the effect on the week; anything flagged; the request for approval.
 
 ```
 Plan update: poor sleep, MODIFY verdict today.

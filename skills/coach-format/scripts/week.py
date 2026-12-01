@@ -65,27 +65,34 @@ def short_target(t: str) -> str:
     return t.replace(" ", "")
 
 
+# A step's length: a time (10m, 20s, 1h30m, 1m30s) or a distance (2km, 400mtr).
+NUM = r"\d+(?:\.\d+)?"
+LENGTH = re.compile(rf"(?:{NUM}h)?(?:{NUM}(?:min|m))?(?:{NUM}s)?|{NUM}(?:km|mtr|mi)", re.I)
+MINUTES = re.compile(rf"({NUM})(?:min|m)", re.I)
+
+
 def short_step(line: str) -> str:
-    """'- 10m 180w' -> '10@180'; '- 20s Rest' -> '20s@Rest';
-    '- Spin up 10m ramp 45-55% 90rpm' -> '10@45>55%' (prompt and cadence dropped); '- 12m freeride' -> '12@free'."""
-    text = line.strip()
-    m = re.match(r"^-\s*(\d+(?:\.\d+)?)\s*([a-zA-Z]*)\s*(.*)$", text)
-    if not m and text.startswith("-"):
-        # a prompt comes before the duration, which then needs its unit
-        m = re.search(r"\s(\d+(?:\.\d+)?)(h|m|s)(?:\s+(.*))?$", text)
-    if not m:
+    """'- 10m 180w' -> '10@180'; '- 20s Rest' -> '20s@Rest'; '- 1m30s 100%' -> '1m30s@100%';
+    '- Wake up 8m ramp 40-65% 95rpm' -> '8@40>65%' (prompt and cadence dropped); '- 12m freeride' -> '12@free'.
+    The length is the last time or distance on the line, since a prompt comes before it."""
+    words = line.strip().lstrip("-").split()
+    at = [i for i, w in enumerate(words) if LENGTH.fullmatch(w)]
+    if not at and words and re.fullmatch(NUM, words[0]):
+        at = [0]  # a bare number at the start is minutes
+    if not at:
         return line.strip("- ").strip()
-    amount, unit, target = m.groups()
-    unit = "" if unit.lower() in ("m", "min", "") else unit.lower()
-    target = re.sub(r"\s*\d+(?:-\d+)?\s*rpm\b", "", target or "", flags=re.I).strip()
-    ramp = re.match(r"ramp\s+(.*)$", target, re.I)
+    i = at[-1]
+    minutes = MINUTES.fullmatch(words[i])
+    length = minutes.group(1) if minutes else words[i].lower()
+    target = re.sub(r"\s*\d+(?:-\d+)?\s*rpm\b", "", " ".join(words[i + 1:]), flags=re.I).strip()
+    ramp = re.match(rf"ramp\s+({NUM})-({NUM})\s*(%?)", target, re.I)
     if ramp:
-        target = short_target(ramp.group(1)).replace("-", ">", 1)
+        target = f"{ramp.group(1)}>{ramp.group(2)}{ramp.group(3)}"
     elif target.lower() == "freeride":
         target = "free"
     else:
         target = short_target(target)
-    return f"{amount}{unit}@{target}" if target else f"{amount}{unit}"
+    return f"{length}@{target}" if target else length
 
 
 def short_steps(code: str) -> str:

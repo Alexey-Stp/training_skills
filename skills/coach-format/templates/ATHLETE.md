@@ -70,6 +70,7 @@ Daily pain scores are logged in each day plan under "How I felt", not here.
 ## 8. Equipment
 
 - Indoor trainer with power, road bike with power meter
+- Trainer app takes its FTP from intervals.icu (checked in the app's settings 2027-01-10)
 - GPS watch with wrist and chest-strap heart rate
 - 25 m pool; no open water before May
 

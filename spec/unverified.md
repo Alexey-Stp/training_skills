@@ -70,9 +70,9 @@ From [Garmin as secondary source][t3]. No account was signed in to during resear
 | 30 | The athlete's watch accepts structured planned sessions for all three sports; the model was not established | Note the model under equipment in the profile and check it against Garmin's support list | untested |
 | 31 | Which wellness values the Garmin sync fills in intervals.icu today | Compare one day's wellness record in intervals.icu with the same day in Garmin | untested |
 
-## Workout text for rides
+## Workout text
 
-From the bike-workout change. Checked by publishing rides and reading their steps back.
+From the published-steps change. Checked by publishing rides and reading their steps back.
 
 | # | Claim | How to test | Status |
 |---|---|---|---|
@@ -82,6 +82,8 @@ From the bike-workout change. Checked by publishing rides and reading their step
 | 35 | A `freeride` step turns the trainer's power control off for that step | Publish one, read it back, and ride it | untested |
 | 36 | Which FTP a trainer app uses for a percentage step: intervals.icu's or its own | Compare the watts the app shows with the event's | untested |
 | 37 | A figure with a unit inside a prompt (`110%`, `3m`) is taken for the step's own target or duration | Publish one and read it back | untested |
+| 38 | A ramp in watts (`- 10m ramp 150-200w`) is parsed as a ramp | Publish and read back the steps | untested |
+| 39 | A cadence after `freeride` (`- 12m freeride 90rpm`) is parsed as the step's cadence | Publish and read back the steps | untested |
 
 ## Coaching research
 
