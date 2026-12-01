@@ -46,7 +46,7 @@ Cover only the section that changed. Show before and after, wait for approval, w
 
 **An anchor changed** (for example a new FTP):
 
-1. Record value, date, method and source. Ask for the method if the athlete did not give it.
+1. Record value, date, method and source. Ask for the method if the athlete did not give it. A value from a test is recorded as "Anchors from a test" in `coach-rules` says, also when the athlete offers the raw figure.
 2. Read the same threshold in intervals.icu. If it differs from the new value, show both and ask which stands. When the new value stands, the athlete changes it in intervals.icu; this skill does not write thresholds there.
 3. Show old and new values. Once intervals.icu holds the new value, show the zones it calculates.
 4. List every planned session still ahead, approved or draft, that the new value makes out of date, as "Anchors in a plan" in `coach-rules` defines it, and those with figures in watts or pace for that sport and no `Anchors:` line.

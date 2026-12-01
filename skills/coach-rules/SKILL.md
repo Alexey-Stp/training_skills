@@ -54,6 +54,7 @@ The limits and defaults every coach skill applies. The athlete's own rules overr
 | Targets | hours and planned load per sport, with run load also shown on its own | planned load is estimated as hours times the square of the intensity (the target as a share of threshold) times 100, so an hour at threshold is 100 |
 | Thresholds | prescribe from the latest tested anchor in the athlete profile; read zones from intervals.icu | which bike anchor to use is an athlete rule. For a plan built on an old value see "Anchors in a plan" |
 | Tests | where an anchor in use is estimated, or will be more than 8 weeks old before a block ends, and the season plan marks no test for it in the block, the month plan proposes one: in the easy week, or in the first week when the block has none; one test per sport per block | a proposal the athlete can drop. The season plan marks tests ahead of that, and the weeks "Tests" under "Season" rules out are ruled out here too. Convention |
+| Confirm band | a test result within 3% of the current tested anchor (for a pace, of the speed) confirms it; a larger gap moves it. How a result becomes an anchor is "Anchors from a test" | Convention |
 
 Flag an anchor wherever it is used if it is estimated or more than 8 weeks old.
 
@@ -70,6 +71,17 @@ A session is **out of date** when the profile's value for an anchor its line nam
 - Where an athlete rule forbids targets from an old value, that rule is not met until the plan update is approved, and the daily check says so on any day. Such a rule is not a limit for the readiness verdict and changes none.
 
 **A session with figures in watts or pace and no `Anchors:` line** does not record what it was built on, so nothing says whether it is out of date. Say what whole percentages its figures are of the current value of the sport's anchor (the one the athlete rules name, or else bike FTP, run threshold pace or swim CSS, a pace as a percentage of the speed), and that the plan does not record what they were built on. Its figures stand until `coach-adjust` restates the session.
+
+## Anchors from a test
+
+A test gives the anchor its own relation or protocol turns the result into, with the anchor method that says how. The profile records that anchor; the raw figure is never written in its place.
+
+- **Critical power and W′.** Power held all-out for a time *t* is CP + W′/*t*, so an all-out average is always above CP. Two or more all-out efforts of different lengths, between about 2 and 20 minutes and each from fresh, measure CP and W′ together: both are *tested*, and both are recorded. One effort gives CP only with a W′ from elsewhere, as CP = average − W′/*t*: *derived*, with that W′ and its source named. Invented example: 4 minutes all-out at 265 W with a W′ of 12 kJ gives CP = 265 − 12,000/240 = 215 W, derived.
+- **Other tests** (an FTP test, run threshold pace, swim CSS) give their anchor by the protocol the plan names for them.
+- **Confirmed or moved.** Compare the anchor the test gives with the current tested value of the same anchor; a CP with no tested CP is compared with the tested FTP (contested). Inside the confirm band under "Defaults", the test confirms the tested anchor: its value stays and its date becomes the test's. Outside it, the anchor moves. Both go through `coach-setup`.
+- **Derived over estimated.** A derived value replaces an estimated value of the same anchor, through `coach-setup`. Targets still come only from the latest tested anchor ("Thresholds" under "Defaults"), so a derived value makes no session out of date.
+- **Pacing** of a test is its first half against its second, from the effort's halves in the analysis (`coach-data`), and its shape minute by minute where that shows where it was won or lost. The averages of an effort's parts above and below its mean belong to an over-under only.
+- **The athlete's say.** An athlete who wants targets from the raw figure sets that as an athlete rule saying which figure bike targets come from ("Thresholds" under "Defaults" leaves that choice to them), through `coach-setup`. The profile still records the anchor the test gives.
 
 ## Hard sessions and hard days
 
@@ -154,7 +166,8 @@ Label these as convention or contested whenever they come up, in a plan or in an
 - "polarized is optimal" and "avoid zone 2";
 - any one periodisation model as superior, and a fixed three-to-one ratio;
 - deliberate overreaching before a taper, the "neck check", and HRV thresholds as skip triggers;
-- fitness figures as predictions of performance.
+- fitness figures as predictions of performance;
+- FTP and CP as one figure: they are close, not the same.
 
 ## Boundaries
 
