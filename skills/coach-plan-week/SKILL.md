@@ -61,18 +61,18 @@ Runs after `coach-review-week`. It does steps 1 to 7: the draft is written, the 
 
 ## Message shape
 
-Short enough for a phone screen, plain lines, no tables. In this order: one line for the week (role, hours, load); the days, one line each; the steps of each hard session and test, under its title in a code block (an easy session's steps follow the defaults and are in the draft); the reasoning in two or three lines; anything flagged; the request for approval.
+Short enough for a phone screen, plain lines, no tables. In this order: one line for the week (role, hours, load); the days, one line each, a session by its title; the steps of each hard session and test, under its title in a code block (an easy session's steps follow the defaults and are in the draft); the reasoning in two or three lines; anything flagged; the request for approval.
 
 ```
 Week 8 to 14 Feb, DRAFT: easy week, 6:35 h, load 319.
 
-Mon  Swim easy 2.0 km
-Tue  Run easy 45 min, flat + strength 20 min
-Wed  Bike easy 90 min
-Thu  Run easy 45 min, flat + swim 1.0 km + bike easy 30 min
+Mon  Lane Lines · 2.0 km easy swim
+Tue  Flat Out Easy · 45' run + Core Business · 20' strength
+Wed  Coffee Spin · 90' easy ride
+Thu  Flat Out Easy · 45' run + Lane Lines · 1.0 km easy swim + Loose Legs · 30' easy ride
 Fri  Rest (travel)
-Sat  Run easy 45 min, flat (travel)
-Sun  Run easy 45 min, flat (travel)
+Sat  Flat Out Easy · 45' run (travel)
+Sun  Flat Out Easy · 45' run (travel)
 
 Why: fourth week of the block, the easy one. No hard session. Fri to Sun are run-only because you are travelling.
 Departure: every run is 45 min, easy and flat, and there is no long run. Your knee was at 2 today and your rule at 2 or 3 allows no more. That makes the week 6:35 h and load 319, under the month plan's 7:30 and 405. If the knee settles, the runs can grow through a plan update.

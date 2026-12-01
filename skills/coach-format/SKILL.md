@@ -41,6 +41,8 @@ Five sections, filled in as the day goes on:
 
 Fixed fields, in this order: sport, duration, planned load, purpose, targets, caps, calendar. The heading is the session's number, then its title. A session keeps its number for as long as it stays on its day, because its calendar event is found by it: a removed session's number is not reused that day, and a new session takes the next unused one. Write `none` for an empty field.
 
+The title is also the event's name on the calendar and the watch: a short name, which may be playful, then the structure with its target, for example `Stair Climber · 5x4' @ 240 W` or `Long Way Round · 2h easy`. The structure keeps the name useful when the athlete scrolls a calendar.
+
 Then the steps, in a code block, in intervals.icu workout text: read [workout-text.md](workout-text.md) before writing them. The steps are part of the plan the athlete approves, and calendar sync publishes them as written, so they add up to the session's duration and say what its fields say: a test's warm-up efforts are steps, and an all-out effort is a free ride.
 
 Between the fields and the steps, plain lines with no dash, each only when it applies:

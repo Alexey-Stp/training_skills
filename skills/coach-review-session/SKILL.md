@@ -127,7 +127,7 @@ Several activities in one request: one message per activity, in the order of the
 Sample with invented numbers:
 
 ```
-🟡 Threshold run: PARTLY DONE AS PLANNED
+🟡 Four Corners · 4x8' @ 4:10/km: PARTLY DONE AS PLANNED
 
 📏 66 min · 13.3 km · 4:58/km · HR avg 151, max 170
 📊 Load 74 of 78 · effort 8/10 · fitness 61 · form -6
@@ -195,7 +195,7 @@ Next: Thursday's easy run stands. If rep 4 fades again next week, shorten to 3 x
 
 Rename an activity only when it still has the default name its device gave it: a time of day followed by the sport, such as `Morning Run`, `Lunch Ride`, `Afternoon Swim`, `Evening Run`, `Night Ride`, or the bare sport, such as `Pool Swim`. Any other name was chosen by someone or by an app (a race, a MyWhoosh or Zwift session) and stays as it is.
 
-- Planned: the planned session's title in title case, for example `Threshold Run`.
+- Planned: the planned session's title as written, which is also its calendar event's name, for example `Four Corners · 4x8' @ 4:10/km`.
 - Unplanned: the sport and its character, for example `Easy Ride`.
 - A swim, planned or not: named from its sets, as [swim.md](swim.md) gives it.
 
