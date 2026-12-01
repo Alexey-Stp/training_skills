@@ -152,10 +152,11 @@ def review_states(day_text: str) -> tuple:
     states, unplanned = {}, []
     for heading, rbody in sections(body, "###").items():
         h = re.sub(r"^[^\w]+", "", heading).strip()
-        name = h.split(":")[0].strip().lower()
+        title = re.sub(r":[^:]*$", "", h).strip()  # the verdict follows the last colon; a title may hold one (4:10/km)
+        name = title.lower()
         up = h.upper()
         if "UNPLANNED" in up:
-            unplanned.append(h.split(":")[0].strip())
+            unplanned.append(title)
         elif "NOT DONE" in up:
             states[name] = "not"
         elif "PARTLY" in up:
