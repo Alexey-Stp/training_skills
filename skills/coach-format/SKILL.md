@@ -118,6 +118,9 @@ Use these terms, with these meanings, in every file and message.
 | Plan update | a change to an existing plan after something happened or circumstances changed |
 | Athlete profile | the standing facts about the athlete: goals, anchors, availability, limitations, equipment |
 | Anchor | a dated, measured value in the athlete profile that targets are worked out from |
+| Anchor method | how an anchor was found: tested, derived (from a test with a figure from elsewhere) or estimated; targets come only from tested |
+| CP and W′ | critical power and the limited reserve above it, in kJ; all-out power for a time t is CP + W′/t |
+| Confirmed, moved | what a test does to the anchor it tests: inside the confirm band it stays, outside it gets a new value |
 | Out of date | said of a planned session whose figures came from an anchor value that a newer tested value has replaced, when the newer one gives other figures; the rule is "Anchors in a plan" in `coach-rules` |
 | Anchor note | the daily check's line about a session's anchors: that the session is out of date, or that its plan does not record them |
 | Athlete rules | the athlete's own rules; they override the coaching rules |

@@ -54,6 +54,15 @@ The standing facts about the athlete that every skill reads: goals, thresholds (
 **Anchor**:
 A dated, measured value in the athlete profile that targets are worked out from, such as a tested bike power, a run pace or a maximum heart rate.
 
+**Anchor method**:
+How an anchor's value was found: *tested* (measured by a test made for it), *derived* (worked out from a test with a figure from elsewhere, such as CP from one all-out effort and an estimated W′), or *estimated* (neither). Targets come only from a tested anchor.
+
+**CP and W′**:
+Critical power, the highest power held without drawing on a limited reserve, and W′, that reserve in kJ. Power held all-out for a time *t* is CP + W′/*t*.
+
+**Confirmed, moved**:
+What a test does to the anchor it tests: a result inside the confirm band leaves the tested value as it is (confirmed); a larger gap gives it a new value (moved).
+
 **Out of date**:
 Said of a planned session whose figures were worked out from an anchor value that a newer tested value has replaced, when the newer one gives other figures.
 
