@@ -71,6 +71,14 @@ A session is **out of date** when the profile's value for an anchor its line nam
 
 **A session with figures in watts or pace and no `Anchors:` line** does not record what it was built on, so nothing says whether it is out of date. Say what whole percentages its figures are of the current value of the sport's anchor (the one the athlete rules name, or else bike FTP, run threshold pace or swim CSS, a pace as a percentage of the speed), and that the plan does not record what they were built on. Its figures stand until `coach-adjust` restates the session.
 
+## Anchors from a test
+
+A test's raw figure is not always the anchor it tests. Turn it into one by the test's own relation, and record the method:
+
+- **Critical power and W′.** Power held all-out for a time *t* is CP + W′/*t*, so the average of an all-out effort is always above CP. Two or more all-out efforts of different lengths, each from fresh, measure CP and W′ together: *tested*. One effort gives CP only with a W′ from elsewhere, as CP = average − W′/*t*: *derived*, with that W′ and its source named. The effort's own average is never recorded as CP. Example with invented figures: an all-out 8 minutes at 310 W with a W′ of 18 kJ gives CP = 310 − 18,000/480 ≈ 272 W, derived.
+- **Confirmed or moved.** Before saying a test moved an anchor, work out what the current tested anchor predicts for the same effort: for an all-out ride of length *t*, CP + W′/*t*, taking the tested FTP for CP when CP is only estimated or missing (a convention), with the profile's W′ even if estimated. A result within 3% of the prediction confirms the tested anchor (a convention): say so before any figure, and it stays. A larger gap moves it, through `coach-setup`. Either way, a value the test gives as derived replaces an estimated value of the same anchor, through `coach-setup`.
+- **Pacing** of a test is read from its first half against its second and its shape minute by minute, as for a race. The averages of an effort's above- and below-average parts describe an over-under, not a test's halves.
+
 ## Hard sessions and hard days
 
 - **Easy** means below the first threshold: zones 1 and 2 of the sport's zones in intervals.icu, an effort at which talking is comfortable. Tempo or above is zone 3 and up; above threshold is zone 5 and up. Use power zones for a ride with power, pace zones for a run or a swim, and heart-rate zones otherwise. An athlete rule that caps easy sessions (by heart rate, pace or power) replaces this.
